@@ -1,0 +1,182 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: 'Inter', 'Noto Sans SC', sans-serif;
+  background: #0a0a0f;
+  color: #e0e0e8;
+  overflow-x: hidden;
+}
+
+/* 网格背景 */
+body::before {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-image:
+    linear-gradient(rgba(0, 255, 240, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 255, 240, 0.03) 1px, transparent 1px);
+  background-size: 50px 50px;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* 径向光晕 */
+body::after {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background:
+    radial-gradient(ellipse at 20% 20%, rgba(0, 255, 240, 0.08) 0%, transparent 50%),
+    radial-gradient(ellipse at 80% 80%, rgba(191, 0, 255, 0.08) 0%, transparent 50%),
+    radial-gradient(ellipse at 50% 50%, rgba(255, 215, 0, 0.03) 0%, transparent 70%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+@layer components {
+  .glass-panel {
+    @apply bg-bg-800/60 backdrop-blur-xl border border-white/10 rounded-2xl;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255,255,255,0.05);
+  }
+
+  .glass-panel-hover {
+    @apply glass-panel transition-all duration-300 hover:border-cyan-glow/30;
+  }
+  .glass-panel-hover:hover {
+    box-shadow: 0 12px 48px rgba(0, 255, 240, 0.1), inset 0 1px 0 rgba(255,255,255,0.08);
+  }
+
+  .cyber-button {
+    @apply px-4 py-2 rounded-lg font-mono text-sm transition-all duration-200 border;
+  }
+
+  .cyber-button-cyan {
+    @apply cyber-button border-cyan-glow/50 text-cyan-glow bg-cyan-glow/5 hover:bg-cyan-glow/15 hover:shadow-[0_0_20px_rgba(0,255,240,0.3)];
+  }
+
+  .cyber-button-purple {
+    @apply cyber-button border-purple-glow/50 text-purple-glow bg-purple-glow/5 hover:bg-purple-glow/15 hover:shadow-[0_0_20px_rgba(191,0,255,0.3)];
+  }
+
+  .cyber-badge {
+    @apply inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md font-mono text-xs;
+  }
+
+  .cyber-badge-cyan {
+    @apply cyber-badge bg-cyan-glow/10 text-cyan-glow border border-cyan-glow/30;
+  }
+
+  .cyber-badge-purple {
+    @apply cyber-badge bg-purple-glow/10 text-purple-glow border border-purple-glow/30;
+  }
+
+  .cyber-badge-gold {
+    @apply cyber-badge bg-yellow-500/10 text-yellow-400 border border-yellow-500/30;
+  }
+
+  .code-block {
+    @apply bg-bg-900/80 rounded-xl p-4 font-mono text-sm overflow-x-auto border border-white/5;
+    line-height: 1.7;
+  }
+
+  .code-keyword { color: #ff79c6; }
+  .code-string { color: #f1fa8c; }
+  .code-comment { color: #6272a4; font-style: italic; }
+  .code-function { color: #50fa7b; }
+  .code-class { color: #8be9fd; }
+  .code-variable { color: #bd93f9; }
+  .code-number { color: #ffb86c; }
+
+  .section-title {
+    @apply text-2xl md:text-3xl font-bold flex items-center gap-3 mb-6;
+  }
+
+  .glow-text-cyan {
+    color: #00fff0;
+    text-shadow: 0 0 20px rgba(0, 255, 240, 0.5);
+  }
+
+  .glow-text-purple {
+    color: #bf00ff;
+    text-shadow: 0 0 20px rgba(191, 0, 255, 0.5);
+  }
+
+  .glow-text-gold {
+    color: #ffd700;
+    text-shadow: 0 0 20px rgba(255, 215, 0, 0.4);
+  }
+
+  .flow-line {
+    stroke-dasharray: 8 4;
+    animation: flow 2s linear infinite;
+  }
+
+  .node-box {
+    @apply rounded-xl px-4 py-3 font-mono text-sm text-center cursor-pointer transition-all duration-300;
+  }
+
+  .node-active {
+    filter: drop-shadow(0 0 12px currentColor);
+  }
+
+  .sidebar-item {
+    @apply w-full text-left px-4 py-3 rounded-lg font-medium text-sm transition-all duration-200 flex items-center gap-3;
+  }
+
+  .sidebar-item:hover {
+    @apply bg-white/5;
+  }
+
+  .sidebar-item.active {
+    @apply bg-cyan-glow/10 text-cyan-glow border-l-2 border-cyan-glow;
+  }
+}
+
+/* 滚动条 */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #0f1118;
+}
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #00fff040, #bf00ff40);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, #00fff080, #bf00ff80);
+}
+
+.typing-cursor::after {
+  content: '▊';
+  animation: blink 1s step-end infinite;
+  color: #00fff0;
+}
+
+/* 粒子 */
+@keyframes particle-float {
+  0%, 100% { transform: translateY(0) translateX(0); opacity: 0.3; }
+  50% { transform: translateY(-30px) translateX(10px); opacity: 0.8; }
+}
+
+.particle {
+  position: absolute;
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  animation: particle-float 6s ease-in-out infinite;
+}
